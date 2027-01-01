@@ -28,8 +28,25 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Inspect Android Manifest
+        run: |
+          ls -la app/src/main
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          p = Path("app/src/main/AndroidManifest.xml")
+          data = p.read_bytes()
+
+          print("First bytes:", repr(data[:80]))
+          print("Manifest content:", repr(data.decode("utf-8")))
+
+          ET.fromstring(data)
+          print("XML parsed successfully!")
+          PY
+
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
