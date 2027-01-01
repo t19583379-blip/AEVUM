@@ -6,10 +6,10 @@
         android:allowBackup="true"
         android:label="AEVUM"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.aevum.app.MainActivity"
             android:exported="true">
 
             <intent-filter>
@@ -22,3 +22,4 @@
     </application>
 
 </manifest>
+
