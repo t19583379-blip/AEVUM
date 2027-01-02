@@ -193,14 +193,15 @@ fun SplashScreen(
             visible = showTitle,
             enter = fadeIn()
         ) {
-
+            
             Text(
-                text = "AEVUM",
-                color = Silver,
-                fontSize = 28.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 5.sp
-            )
+              text = "AEVUM",
+              color = Silver,
+              fontSize = 32.sp,
+              fontFamily = MontserratExtraBold,
+              fontWeight = FontWeight.ExtraBold,
+               letterSpacing = 5.sp
+               ) 
         }
     }
 }
