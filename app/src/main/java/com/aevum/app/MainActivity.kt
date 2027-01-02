@@ -1,13 +1,16 @@
+
 package com.aevum.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,11 +25,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -86,40 +90,114 @@ fun AevumApp() {
         mutableStateOf("Home")
     }
 
+    var showSplash by remember {
+        mutableStateOf(true)
+    }
+
+    var showSplashTitle by remember {
+        mutableStateOf(false)
+    }
+
+    // Opening sequence: total duration 1.3 seconds.
+    LaunchedEffect(Unit) {
+        delay(500L)
+        showSplashTitle = true
+
+        delay(800L)
+        showSplash = false
+    }
+
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Navy
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Navy)
-                .windowInsetsPadding(WindowInsets.systemBars)
-        ) {
 
-            AnimatedContent(
-                targetState = selectedPage,
-                transitionSpec = {
-                    fadeIn() togetherWith fadeOut()
-                },
-                label = "AEVUM page transition"
-            ) { page ->
+        if (showSplash) {
 
-                if (page == "Home") {
-                    HomeScreen(
-                        onOpenPage = {
-                            selectedPage = it
-                        }
-                    )
-                } else {
-                    SectionScreen(
-                        page = page,
-                        onBack = {
-                            selectedPage = "Home"
-                        }
-                    )
+            SplashScreen(
+                showTitle = showSplashTitle
+            )
+
+        } else {
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Navy)
+                    .windowInsetsPadding(WindowInsets.systemBars)
+            ) {
+
+                AnimatedContent(
+                    targetState = selectedPage,
+                    transitionSpec = {
+                        fadeIn() togetherWith fadeOut()
+                    },
+                    label = "AEVUM page transition"
+                ) { page ->
+
+                    if (page == "Home") {
+                        HomeScreen(
+                            onOpenPage = {
+                                selectedPage = it
+                            }
+                        )
+                    } else {
+                        SectionScreen(
+                            page = page,
+                            onBack = {
+                                selectedPage = "Home"
+                            }
+                        )
+                    }
                 }
             }
+        }
+    }
+}
+
+// AEVUM OPENING SCREEN
+
+@Composable
+fun SplashScreen(
+    showTitle: Boolean
+) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Navy)
+            .windowInsetsPadding(WindowInsets.systemBars),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+
+        // Official AEVUM logo.
+        Image(
+            painter = painterResource(
+                id = R.drawable.aevum_logo
+            ),
+            contentDescription = "AEVUM Logo",
+            modifier = Modifier.size(170.dp),
+            contentScale = ContentScale.Fit
+        )
+
+        Spacer(
+            modifier = Modifier.height(22.dp)
+        )
+
+        // App title appears after 0.5 seconds.
+        AnimatedVisibility(
+            visible = showTitle,
+            enter = fadeIn()
+        ) {
+
+            Text(
+                text = "AEVUM",
+                color = Silver,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 5.sp
+            )
         }
     }
 }
@@ -424,7 +502,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // TAGLINE
+            // HOMEPAGE TAGLINE
 
             Text(
                 text = "MAKE EVERY MOMENT COUNT.",
