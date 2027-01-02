@@ -7,7 +7,7 @@
         android:icon="@drawable/aevum_logo"
         android:roundIcon="@drawable/aevum_logo"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/AEVUMTheme"
 
         <activity
             android:name="com.aevum.app.MainActivity"
