@@ -4,8 +4,8 @@
     <application
         android:allowBackup="true"
         android:label="AEVUM"
-        android:icon="@mipmap/aevum_logo"
-        android:roundIcon="@mipmap/aevum_logo"
+        android:icon="@drawable/aevum_logo"
+        android:roundIcon="@drawable/aevum_logo"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
