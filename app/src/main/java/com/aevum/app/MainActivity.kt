@@ -270,11 +270,12 @@ fun HomeScreen(
         ) {
 
             Text(
-                text = "AEVUM",
-                color = Silver,
-                fontSize = 27.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 4.sp
+              text = "AEVUM",
+              color = Silver,
+             fontSize = 27.sp,
+             fontFamily = MontserratExtraBold,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 3.sp
             )
 
             Canvas(
