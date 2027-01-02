@@ -50,6 +50,9 @@ private val CardNavy = Color(0xFF202C43)
 private val Silver = Color(0xFFE4E8F1)
 private val MutedSilver = Color(0xFFAAB4C5)
 private val DividerSilver = Color(0xFF45516A)
+private val MontserratExtraBold = FontFamily(
+    Font(R.font.montserrat_extrabold)
+)
 
 // MAIN ACTIVITY
 
